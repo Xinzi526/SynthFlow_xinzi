@@ -1,6 +1,6 @@
 # SynthFlow
 
-SynthFlow 是一个面向金融问答与数据生成场景的原型系统，围绕 `Collect -> Generate -> Evaluate` 构建数据飞轮。当前仓库实现了从 Stage 1 到 Stage 7 的渐进式版本，已经具备可运行、可测试、可扩展的基本工程形态。
+SynthFlow 是一个面向金融问答与数据生成场景的原型系统，围绕 `Collect -> Generate -> Evaluate` 构建数据飞轮。当前仓库已经完成 Stage 1 到 Stage 7 的渐进式主线开发，并在此基础上补充了轻量级持久化存储，具备可运行、可测试、可扩展的基本工程形态。
 
 ## 项目状态
 
@@ -11,9 +11,10 @@ SynthFlow 是一个面向金融问答与数据生成场景的原型系统，围�
 * mock 工具调用与多步 collect
 * 结构化 SFT 样本生成
 * rule-based 评估与 mock LLM judge
+* JSONL 运行记录落盘与 session 快照持久化
 * logging、error handling、unit test、integration test
 
-当前仍属于原型系统，尚未接入真实金融 API、真实检索校验和数据飞轮存储。
+当前仍属于原型系统，尚未接入真实金融 API、真实检索校验，以及更完整的数据集管理与飞轮回流能力。
 
 ## 快速开始
 
@@ -80,6 +81,21 @@ python3 main.py --query "给我一个稳健投资组合建议" --log-level DEBUG
 python3 -m unittest discover -s tests
 ```
 
+### 持久化存储
+
+默认情况下，系统会把每次成功运行的结果保存到 `artifacts/` 目录：
+
+* `artifacts/runs.jsonl`：每一轮执行的完整记录
+* `artifacts/sessions/<session_id>.json`：当前会话的最新快照
+
+可以通过 `--storage-dir` 指定自定义落盘目录：
+
+```bash
+python3 main.py --query "A股今天走势如何？" --storage-dir ./demo_artifacts
+```
+
+每次运行结束后，CLI 会输出本次写入的 `runs_path` 和 `session_path`。
+
 ## 项目结构
 
 ```text
@@ -92,6 +108,7 @@ python3 -m unittest discover -s tests
 ├── collector/
 ├── generator/
 ├── evaluator/
+├── storage/
 ├── tests/
 └── ARCHITECTURE.md
 ```

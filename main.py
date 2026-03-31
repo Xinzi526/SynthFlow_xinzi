@@ -6,10 +6,11 @@ import sys
 from errors import QueryValidationError, SynthFlowError
 from logging_config import configure_logging
 from pipeline import SynthFlowPipeline
+from storage import JSONLStorage
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Run the SynthFlow Stage 7 prototype.")
+    parser = argparse.ArgumentParser(description="Run the SynthFlow Stage 8 prototype.")
     parser.add_argument(
         "--query",
         type=str,
@@ -20,7 +21,13 @@ def parse_args() -> argparse.Namespace:
         type=str,
         default="WARNING",
         choices=["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"],
-        help="Logging verbosity for Stage 7 diagnostics.",
+        help="Logging verbosity for SynthFlow diagnostics.",
+    )
+    parser.add_argument(
+        "--storage-dir",
+        type=str,
+        default="artifacts",
+        help="Directory used to persist run artifacts and session snapshots.",
     )
     return parser.parse_args()
 
@@ -33,6 +40,8 @@ def print_result(result: object) -> None:
     print(json.dumps(result.sample, ensure_ascii=False, indent=2))
     print("Evaluation:")
     print(json.dumps(result.evaluation, ensure_ascii=False, indent=2))
+    print("Persistence:")
+    print(json.dumps(result.persistence, ensure_ascii=False, indent=2))
 
 
 def run_single_turn(pipeline: SynthFlowPipeline, query: str) -> int:
@@ -92,7 +101,7 @@ def run_interactive_session(pipeline: SynthFlowPipeline) -> int:
 def main() -> int:
     args = parse_args()
     configure_logging(args.log_level)
-    pipeline = SynthFlowPipeline()
+    pipeline = SynthFlowPipeline(storage=JSONLStorage(args.storage_dir))
 
     if args.query is not None:
         return run_single_turn(pipeline, args.query.strip())

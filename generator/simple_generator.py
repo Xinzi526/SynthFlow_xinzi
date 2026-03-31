@@ -84,9 +84,9 @@ class SimpleGenerator(Generator):
             else ""
         )
         answer = (
-            "我是 SynthFlow 的 Stage 7 原型系统，当前已经可以生成结构化 SFT 样本、执行自动评估，并支持多轮上下文。"
+            "我是 SynthFlow 的原型系统，当前已经可以生成结构化 SFT 样本、执行自动评估，并支持多轮上下文与持久化存储。"
             " 这个版本仍然不会调用真实外部数据，"
-            "但已经具备意图分类、规划、mock 收集、结构化生成与评估接口。"
+            "但已经具备意图分类、规划、mock 收集、结构化生成、评估与 artifact 落盘能力。"
             f"{history_note}"
         )
         return {
@@ -125,7 +125,7 @@ class SimpleGenerator(Generator):
             f" 关键线索：{headline}"
             f" 当前计划步骤数为 {len(plan.steps)}，收集层已执行 {len(tools_used)} 次 mock 工具调用。"
             f"{history_note}"
-            " 请注意，这是一段 mock 信息摘要，仅用于演示 SynthFlow 的 Stage 7 流程，"
+            " 请注意，这是一段 mock 信息摘要，仅用于演示 SynthFlow 的原型流程，"
             "不代表真实行情、新闻或研究结论。"
         )
 
@@ -133,7 +133,7 @@ class SimpleGenerator(Generator):
             "type": "info_answer",
             "answer": answer,
             "summary_points": summary_points,
-            "risk_warning": "本样本使用 mock 收集结果生成，仅用于 Stage 7 演示，不代表真实市场信息。",
+            "risk_warning": "本样本使用 mock 收集结果生成，仅用于原型演示，不代表真实市场信息。",
         }
 
     def _generate_decision_response(

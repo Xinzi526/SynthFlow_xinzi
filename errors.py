@@ -20,3 +20,7 @@ class GenerationError(PipelineExecutionError):
 
 class EvaluationError(PipelineExecutionError):
     """Raised when the evaluation layer fails."""
+
+
+class StorageError(PipelineExecutionError):
+    """Raised when the persistence layer fails."""

@@ -20,7 +20,7 @@
 
 ### 1.4 当前实现状态
 
-当前仓库已经完成从 Stage 1 到 Stage 7 的渐进式构建，形成了一个**可运行、可测试、可扩展**的原型系统。
+当前仓库已经完成从 Stage 1 到 Stage 7 的渐进式构建，并补充了轻量级持久化存储，形成了一个**可运行、可测试、可扩展**的原型系统。
 
 #### 已实现能力
 
@@ -32,13 +32,14 @@
 * 结构化 SFT 样本输出：`instruction / input / output / meta`
 * 信息型回答与投资方案型回答
 * Rule-based 评估 + mock LLM judge
+* `JSONLStorage` 持久化运行记录与 session 快照
 * CLI 单轮/多轮运行、单元测试、integration test、logging、error handling
 
 #### 尚未完全覆盖的设计项
 
 * `Analysis` 意图尚未独立实现，当前复杂分析请求主要被归入 `Info`
 * 复杂度分级框架已保留，但当前实际输出仍以 `L1` 为主
-* `Data Flywheel Storage` 尚未实现
+* 仅实现了轻量级 JSONL artifact 持久化，尚未形成可检索、可筛选的数据集存储层
 * `Credibility / Retrieval-based` 评估尚未实现真实检索校验
 * `RAG`、实时金融 API、回测等能力仍属于后续扩展方向
 
@@ -217,6 +218,7 @@ Better Generation
 * `collector/`：mock 工具与 collect 流程
 * `generator/`：结构化样本生成
 * `evaluator/`：评估层
+* `storage/`：JSONL 持久化实现
 * `tests/`：单元测试与集成测试
 
 ## 6. 后续演进建议
